@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        *{
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+           @font-face {
+            font-family: "Roboto";
+            src: url('../font/Roboto-Light.ttf');
+            
+        }
+        @font-face {
+            font-family: "Ubuntu";
+            src: url('../font/Ubuntu-Title.ttf');
+        }
+        body{
+            
+            font-family: "Roboto";
+            background-image: url(imagens/background/bgconsole.jpg);
+            background-size: cover; /* 100% da area visivel sem deformar */
+            background-position: center;
+            height: 100vh;
+            background-repeat: no-repeat;
+            background-color: rgb(21, 23, 24);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            
+        }  
+        .container{
+      
+            width: 80vw;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 7%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            
+        }
+        .content-cards-produto{
+            text-align: center;
+        }
+        .card-produto{
+            width: 200px;
+            height: 330px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 25px;
+            background-color: white;
+            display: inline-block;
+            box-shadow: 3px 5px 10px rgba(0, 0, 0, .2);
+            margin: 10px;
+            margin-top: 20px;
+            transition: all 0.9s;
+        }
+           .card-produto img{
+            width: 200px;
+            height: 230px;
+            border-top-left-radius: 25px;
+            border-bottom: solid 1px rgb(233, 225, 225);
+        }
+        .card-produto:hover{
+            box-shadow: 4px 8px 20px rgba(0, 0, 0, .5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .body-card-produto h3{
+            font-family: "Ubuntu";
+            font-size: 22px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            max-width: 25ch;
+            margin: 5px;
+            margin-top: 12px;
+        }
+     .body-card-produto label{
+        font-size: 16px;
+        color: rgb(221,26,26);
+        font-weight: bold;
+        margin: 5px;
+     }
+     .body-card-produto span{
+        color: rgb(179, 168, 168);
+        font-size: 14px;
+        margin: 5px;
+        text-decoration: line-through;
+     }
+     /* Botão comprar*/
+     /*
+     .body-card-produto button{
+        width: 100%;
+        padding: 8px;
+        margin-top: 5%;
+        font-family: "Roboto";
+        font-weight: bold;
+        background-color: rgb(71, 169, 71); 
+        font-size: 15px;
+        color: white;
+        border: none;
+     }
+        */
+     /* Efeito no botão comprar */
+     /*
+     .body-card-produto button:hover{
+        background-color: rgb(42, 131, 42);
+        cursor: pointer;
+     }
+        */
+    
+        /* Efeito 3d  */
+        .body-card-produto button{
+            margin-top: 8px;
+            width: 100%;
+            background-color: rgb(8, 141, 8);
+            text-align: center;
+            color: white;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 8px;
+            border: none;
+            box-shadow: 0px 5px 0px rgb(11, 106, 11);
+        }
+        .body-card-produto button:hover{
+            cursor: pointer;
+            background-color: rgb(16, 114, 16);
+            box-shadow: 0px 5px 0px rgb(10, 82, 10);
+
+        }
+        .body-card-produto button:active{
+            position: relative;
+            top: 5px;
+            box-shadow: none;
+        }
+        /*Css NavBar */
+        .nav-alinhamento{
+            background-color: rgba(110, 106, 106, 0.4);
+            width: 100vw;
+            display: flex;
+        }
+        nav a {
+            color: white;
+            font-weight: bold;
+            padding-top: 21px;
+            padding-bottom: 20px;
+            padding-left: 15px;
+            padding-right: 15px;
+            text-decoration: none;
+        }
+        .link:hover{
+            background-color: rgba(159, 161, 28, 0.5);
+
+        }
+        .navbar{
+            display: flex;
+            align-items: center;
+            width: 100%;
+            justify-content: end;
+            
+        }
+        /* Imagem do logo */
+        .imglogo img{
+            width: 60px;
+            margin-left: 10px;
+        }
+        nav .ultimo-link{
+            margin-right: 10px;
+        }
+        nav .ultimo-link:hover{
+            background-color: rgba(65, 66, 11, 0.5);
+        }
+        /* Carousel */
+        .carousel{
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+        .slides{
+            display: flex;
+            transition: transform 0.9s ease;
+        }
+        .slide{
+            width: 100vw;
+           /* height: 100vh;*/
+            flex-shrink: 0;
+        }
+        .slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        input[name="carousel"]{
+            display: none;
+        }
+        #slide1:checked ~ .slides{
+            transform: translateX(0vw);
+        }
+         #slide2:checked ~ .slides{
+            transform: translateX(-100vw);
+        }
+         #slide3:checked ~ .slides{
+            transform: translateX(-200vw);
+        }
+         #slide4:checked ~ .slides{
+            transform: translateX(-300vw);
+        }
+        .navegacao {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+           /* height: 320px;*/
+            text-align: center;
+        }
+        .navegacao label {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background-color: rgb(214, 224, 233);
+            border-radius: 25%;
+            margin: 0 7px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: solid 1px red;
+        }
+        input[name="carousel"]:checked + label {
+            background: white;
+        }
+
+        /* MENU SANDUÍCHE */
+
+        /* Ícone do menu sanduíche */
+        .menu-icon {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            margin-right: 20px;
+            margin-top: 20px;
+        }
+
+        .menu-icon div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+        footer p{
+            margin-top: 20px;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+    /* Tamanho de tela para aparecer menu sanduíche*/
+        @media screen and (max-width: 768px) {
+            .navbar {
+                display: none; /* menu sanduiche começa escondido para ser mostrado apenas quando clicado */
+                align-items: normal;
+                flex-direction: column;
+                width: 100%;
+                background-color: rgba(0,0,0,0.9);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                z-index: 999;
+             
+            }
+
+            .navbar a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .menu-icon {
+                display: flex;
+                margin-left: auto;
+                padding-right: 15px;
+         
+            }
+
+            nav {
+                justify-content: space-between;
+                align-items: center;
+            }
+        } /* fim tamanho tela */
+
+
+
+    </style>
+</head>
+
+
+<body>
+      <header>
+        <nav>
+            <div class="nav-alinhamento">
+                <div class="imglogo">
+                    <img src="imagens/logo/logo.png">
+                </div>
+                <!--Add menu sanduíche-->
+                <div class="menu-icon" onclick="MostraEscondeMenu()">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="navbar" id="navLinks"> <!--add id para o menu sanduiche-->
+                    <a href="#1" class="link">Home</a>
+                    <a href="#2" class="link">Pagina1</a>
+                    <a href="#3" class="ultimo-link">Pagina2</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Carousel Inicio-->
+
+    <!--Botões para controlar-->
+    <div class="carousel"> <!-- div pai inicio -->
+
+            <input type="radio" name="carousel" id="slide1" checked> <!-- seleciona o slide-->
+            <input type="radio" name="carousel" id="slide2" >
+            <input type="radio" name="carousel" id="slide3" >
+            <input type="radio" name="carousel" id="slide4" >
+        
+
+        <!-- Slides do carousel-->
+        <div class="slides">
+            <div class="slide">
+                <img src="imagens/slides/slide1.jpeg" alt="Slide 1">
+            </div>
+
+            <div class="slide">
+                <img src="imagens/slides/slide2.webp" alt="Slide 2">
+            </div>
+
+            <div class="slide">
+                <img src="imagens/slides/slide3.jpeg" alt="Slide 3">
+            </div>
+
+            <div class="slide">
+                <img src="" alt="Slide 4">
+            </div>
+        </div>
+
+        <!--Navegação-->
+        <div class="navegacao">
+            <label for="slide1"></label>
+            <label for="slide2"></label>
+            <label for="slide3"></label>
+            <label for="slide4"></label>
+        </div>
+
+    </div> <!-- div pai fim -->
+
+    <!-- Carousel Fim-->
+
+
+    <div class="container">
+
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>  
+        
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>  
+
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>  
+
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section> 
+         <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>  
+        
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>  
+
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>  
+
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="content-cards-produto">
+                <div class="card-produto">
+                    <img src="imagens/produtos/produto01.png">
+                    <div class="body-card-produto">
+                        <h3>Jogo Super Mario World</h3>
+                        <p>
+                            <span>R$ 80,00</span>
+                            <label>R$ 60,00</label>
+                        </p>
+                        <button type="button">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </section>      
+    </div>
+    <footer>
+        <p>© 2025 Deivid Inácio. Todos os direitos reservados.</p>
+    </footer>
+
+    <!--Função para mostrar e esconder Menu Sanduíche-->
+    <script>
+    function MostraEscondeMenu() {
+        var nav = document.getElementById("navLinks");
+        if (nav.style.display === "flex") {
+            nav.style.display = "none";
+        } else {
+            nav.style.display = "flex";
+        }
+    }
+</script>
+
+</body>
+
+</html>

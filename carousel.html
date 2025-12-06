@@ -1,0 +1,110 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* Carousel */
+        .carousel{
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+        .slides{
+            display: flex;
+            transition: transform 0.9s ease;
+        }
+        .slide{
+            width: 100vw;
+           /* height: 100vh;*/
+            flex-shrink: 0;
+        }
+        .slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        input[name="carousel"]{
+            display: none;
+        }
+        #slide1:checked ~ .slides{
+            transform: translateX(0vw);
+        }
+         #slide2:checked ~ .slides{
+            transform: translateX(-100vw);
+        }
+         #slide3:checked ~ .slides{
+            transform: translateX(-200vw);
+        }
+         #slide4:checked ~ .slides{
+            transform: translateX(-300vw);
+        }
+        .navegacao {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+           /* height: 320px;*/
+            text-align: center;
+        }
+        .navegacao label {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background-color: rgb(214, 224, 233);
+            border-radius: 25%;
+            margin: 0 7px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: solid 1px red;
+        }
+        input[name="carousel"]:checked + label {
+            background: white;
+        }
+    </style>
+ </head>
+ <body>
+ 
+ <!-- Carousel Inicio-->
+
+    <!--Botões para controlar-->
+    <div class="carousel"> <!-- div pai inicio -->
+
+            <input type="radio" name="carousel" id="slide1" checked> <!-- seleciona o slide-->
+            <input type="radio" name="carousel" id="slide2" >
+            <input type="radio" name="carousel" id="slide3" >
+            <input type="radio" name="carousel" id="slide4" >
+        
+
+        <!-- Slides do carousel-->
+        <div class="slides">
+            <div class="slide">
+                <img src="imagens/slides/slide1.jpeg" alt="Slide 1">
+            </div>
+
+            <div class="slide">
+                <img src="imagens/slides/slide2.webp" alt="Slide 2">
+            </div>
+
+            <div class="slide">
+                <img src="imagens/slides/slide3.jpeg" alt="Slide 3">
+            </div>
+
+            <div class="slide">
+                <img src="" alt="Slide 4">
+            </div>
+        </div>
+
+        <!--Navegação-->
+        <div class="navegacao">
+            <label for="slide1"></label>
+            <label for="slide2"></label>
+            <label for="slide3"></label>
+            <label for="slide4"></label>
+        </div>
+
+    </div> <!-- div pai fim -->
+    <!-- Carousel Fim-->
+
+ </body>
+ </html>
